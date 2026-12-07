@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Task Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-brand">
+        <h1>Interactive Task Board</h1>
+      </div>
+      <div class="header-meta">
+        <div id="task-counter" class="task-counter" aria-live="polite">
+          Total: 0 | Done: 0
+        </div>
+        <button id="dark-mode-toggle" class="btn btn-secondary" type="button" aria-pressed="false">Dark Mode</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Task controls and filters">
+      <div class="toolbar-group add-task-group">
+        <input id="task-title-input" class="input-control" type="text" placeholder="Enter a new task title..." aria-label="Task title" maxlength="120">
+        <select id="task-priority-select" class="select-control" aria-label="Task priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button id="add-task-btn" class="btn btn-primary" type="button"> Add Task</button>
+      </div>
+
+      <div class="toolbar-group filter-group">
+        <input id="search-input" class="input-control" type="search" placeholder="Search tasks by title..." aria-label="Search tasks">       >
+        <select id="priority-filter-select" class="select-control" aria-label="Filter by priority">
+          <option value="all" selected>All Priorities</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button id="clear-done-btn" class="btn btn-danger-outline" type="button" disabled>Clear Done</button>
+      </div>
+    </section>
+
+    <main id="board" class="board" aria-label="Task board columns">
+      <section class="column" data-column="todo" aria-labelledby="heading-todo">
+        <div class="column-header">
+          <div class="column-title-wrap">
+            <h2 id="heading-todo">To Do</h2>
+            <span class="count-badge" data-count-for="todo">0</span>
+          </div>
+          <button class="btn btn-ghost btn-sm sort-btn" type="button" data-action="sort" data-column="todo" title="Sort To Do tasks by priority">
+            Sort Priority
+          </button>
+        </div>
+        <div class="task-list" data-list-for="todo">
+          <p class="empty-state">No tasks here yet</p>
+          <p class="filter-empty-state hidden">No matching tasks</p>
+        </div>
+      </section>
+
+      <section class="column" data-column="in-progress" aria-labelledby="heading-in-progress">
+        <div class="column-header">
+          <div class="column-title-wrap">
+            <h2 id="heading-in-progress">In Progress</h2>
+            <span class="count-badge" data-count-for="in-progress">0</span>
+          </div>
+          <button class="btn btn-ghost btn-sm sort-btn" type="button" data-action="sort" data-column="in-progress" title="Sort In Progress tasks by priority">
+            Sort Priority
+          </button>
+        </div>
+        <div class="task-list" data-list-for="in-progress">
+          <p class="empty-state">No tasks here yet</p>
+          <p class="filter-empty-state hidden">No matching tasks</p>
+        </div>
+      </section>
+
+      <section class="column" data-column="done" aria-labelledby="heading-done">
+        <div class="column-header">
+          <div class="column-title-wrap">
+            <h2 id="heading-done">Done</h2>
+            <span class="count-badge" data-count-for="done">0</span>
+          </div>
+          <button class="btn btn-ghost btn-sm sort-btn" type="button" data-action="sort" data-column="done" title="Sort Done tasks by priority">
+            Sort Priority
+          </button>
+        </div>
+        <div class="task-list" data-list-for="done">
+          <p class="empty-state">No tasks here yet</p>
+          <p class="filter-empty-state hidden">No matching tasks</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

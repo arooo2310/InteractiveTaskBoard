@@ -1,0 +1,518 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: rgb(255, 255, 255);
+  color: rgb(24, 34, 48);
+  line-height: 1.45;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.app-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 18px 22px;
+  background-color: blue;
+  color:white;
+  border: 1px solid rgb(212, 220, 231);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+.header-brand h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.48px;
+}
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.task-counter {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background-color: rgb(220, 227, 238);
+  color: rgb(24, 34, 48);
+  font-size: 14px;
+  font-weight: 600;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 16px 20px;
+  background-color: rgb(255, 255, 255);
+  border: 1px solid rgb(212, 220, 231);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.add-task-group {
+  flex: 1 1 420px;
+}
+.filter-group {
+  flex: 1 1 360px;
+  justify-content: flex-end;
+}
+.input-control,
+.select-control {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgb(212, 220, 231);
+  border-radius: 6px;
+  background-color: rgb(255, 255, 255);
+  color: rgb(24, 34, 48);
+  font-family: inherit;
+  font-size: 14.4px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input-control {
+  flex: 1 1 200px;
+  min-width: 160px;
+}
+.input-control:focus,
+.select-control:focus {
+  outline: none;
+  border-color: rgb(37, 99, 235);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.btn-sm {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 12.48px;
+}
+.btn-primary {
+  background-color: blue;
+  color: rgb(255, 255, 255);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: rgb(29, 78, 216);
+}
+.btn-secondary {
+  background-color: rgb(220, 227, 238);
+  color: rgb(24, 34, 48);
+}
+.btn-secondary:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+.btn-ghost {
+  background-color: transparent;
+  color: rgb(90, 103, 120);
+  border-color: rgb(212, 220, 231);
+}
+.btn-ghost:hover:not(:disabled) {
+  background-color: rgb(255, 255, 255);
+  color: rgb(24, 34, 48);
+}
+.btn-danger-outline {
+  background-color: red;
+  color: rgb(255, 255, 255);
+  border-color: red;
+}
+.btn-danger-outline:hover:not(:disabled) {
+  background-color: rgb(220, 38, 38);
+  color: rgb(255, 255, 255);
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.column {
+  border: 1px solid rgb(212, 220, 231);
+  border-top: 4px solid rgb(212, 220, 231);
+  border-radius: 14px;
+  padding: 16px;
+  min-height: 360px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.column[data-column="todo"] {
+  border-top-color: blue;
+}
+.column[data-column="in-progress"] {
+  border-top-color: blue;
+}
+.column[data-column="done"] {
+  border-top-color: blue;
+}
+.column.drag-over {
+  border-color: rgb(37, 99, 235);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+body.dark-mode .column {
+  border-left-color: rgb(51, 65, 85);
+  border-right-color: rgb(51, 65, 85);
+  border-bottom-color: rgb(51, 65, 85);
+}
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.column-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.column-header h2 {
+  margin: 0;
+  font-size: 16.8px;
+  font-weight: 700;
+}
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background-color: rgb(220, 227, 238);
+  color: rgb(24, 34, 48);
+  font-size: 12.48px;
+  font-weight: 700;
+}
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 260px;
+}
+.empty-state,
+.filter-empty-state {
+  margin: 24px 0;
+  padding: 24px 12px;
+  text-align: center;
+  color: rgb(123, 135, 152);
+  font-size: 14.4px;
+  border: 1px dashed rgb(212, 220, 231);
+  border-radius: 10px;
+}
+.hidden {
+  display: none !important;
+}
+.task-card {
+  border: 1px solid rgb(212, 220, 231);
+  border-radius: 10px;
+  padding: 14px;
+  cursor: grab;
+  transition: transform 0.2s ease, opacity 0.25s ease, border-color 0.2s ease;
+}
+.task-card:hover {
+  transform: translateY(-2px);
+}
+.task-card.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+.task-card.fade-out {
+  opacity: 0 !important;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+.column[data-column="done"] .task-card {
+  opacity: 0.72;
+}
+.column[data-column="done"] .task-card:hover {
+  opacity: 0.92;
+}
+.column[data-column="done"] .task-title {
+  text-decoration: line-through;
+  color: rgb(90, 103, 120);
+}
+.task-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.priority-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.52px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4608px;
+}
+.priority-low {
+  background-color: green;
+  color: white;
+}
+.priority-medium {
+  background-color: orange;
+  color: black;
+}
+.priority-high {
+  background-color: red;
+  color: white;
+}
+.task-time {
+  font-size: 12px;
+  color: rgb(123, 135, 152);
+}
+.task-title {
+  margin: 0 0 12px;
+  font-size: 15.68px;
+  font-weight: 600;
+  color: rgb(24, 34, 48);
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+.task-edit-input {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border: 1px solid rgb(37, 99, 235);
+  border-radius: 6px;
+  background-color: rgb(255, 255, 255);
+  color: rgb(24, 34, 48);
+  font-family: inherit;
+  font-size: 15.2px;
+  font-weight: 600;
+}
+.task-edit-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+.task-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+.task-card.actions-visible .task-actions,
+.task-card.is-editing .task-actions,
+.task-card:focus-within .task-actions {
+  opacity: 1;
+  visibility: visible;
+}
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.action-btn {
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid rgb(212, 220, 231);
+  border-radius: 6px;
+  background-color: rgb(255, 255, 255);
+  color: rgb(24, 34, 48);
+  font-family: inherit;
+  font-size: 12.16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+.action-btn:hover:not(:disabled) {
+  border-color: rgb(37, 99, 235);
+  color: rgb(37, 99, 235);
+}
+.action-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.action-btn.delete-btn:hover:not(:disabled) {
+  border-color: rgb(220, 38, 38);
+  color: rgb(220, 38, 38);
+}
+.action-btn.save-btn {
+  background-color: rgb(37, 99, 235);
+  border-color: rgb(37, 99, 235);
+  color: rgb(255, 255, 255);
+}
+.action-btn.save-btn:hover:not(:disabled) {
+  background-color: rgb(29, 78, 216);
+  color: rgb(255, 255, 255);
+}
+@media (max-width: 767px) {
+  .app-container {
+    padding: 14px 12px 28px;
+  }
+  .board {
+    grid-template-columns: 1fr;
+  }
+  .column {
+    min-height: auto;
+  }
+  .task-list {
+    min-height: 90px;
+  }
+  .filter-group {
+    justify-content: flex-start;
+  }
+  .task-actions {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (hover: none) {
+  .task-actions {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+body.dark-mode {
+  background-color: black;
+  color: rgb(241, 245, 249);
+}
+body.dark-mode .app-header {
+  background-color: blue;
+  border: 1px solid rgb(51, 65, 85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+body.dark-mode .task-counter {
+  background-color: rgb(51, 65, 85);
+  color: rgb(241, 245, 249);
+}
+body.dark-mode .toolbar {
+  background-color: rgb(30, 41, 59);
+  border: 1px solid rgb(51, 65, 85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+body.dark-mode .input-control {
+  border: 1px solid rgb(51, 65, 85);
+  background-color: rgb(15, 23, 42);
+  color: rgb(241, 245, 249);
+}
+body.dark-mode .select-control {
+  border: 1px solid rgb(51, 65, 85);
+  background-color: rgb(15, 23, 42);
+  color: rgb(241, 245, 249);
+}
+body.dark-mode .input-control:focus {
+  border-color: blue;
+}
+body.dark-mode .select-control:focus {
+  border-color: blue;
+}
+body.dark-mode .btn-primary {
+  background-color: blue;
+}
+body.dark-mode .btn-primary:hover:not(:disabled) {
+  background-color: rgb(37, 99, 235);
+}
+body.dark-mode .btn-secondary {
+  background-color: rgb(51, 65, 85);
+  color: rgb(241, 245, 249);
+}
+body.dark-mode .btn-ghost {
+  color: rgb(203, 213, 225);
+  border-color: rgb(51, 65, 85);
+}
+body.dark-mode .btn-ghost:hover:not(:disabled) {
+  background-color: rgb(30, 41, 59);
+  color: rgb(241, 245, 249);
+}
+body.dark-mode .btn-danger-outline {
+  background-color: red;
+  color: rgb(255, 255, 255);
+  border-color:white;
+}
+body.dark-mode .btn-danger-outline:hover:not(:disabled) {
+  background-color: rgb(220, 38, 38);
+}
+body.dark-mode .column.drag-over {
+  border-color: blue;
+}
+body.dark-mode .count-badge {
+  background-color: rgb(51, 65, 85);
+  color: rgb(241, 245, 249);
+}
+body.dark-mode .empty-state {
+  color: rgb(148, 163, 184);
+  border: 1px dashed rgb(51, 65, 85);
+}
+body.dark-mode .filter-empty-state {
+  color: rgb(148, 163, 184);
+  border: 1px dashed rgb(51, 65, 85);
+}
+body.dark-mode .task-card {
+  border: 1px solid rgb(51, 65, 85);
+}
+body.dark-mode .column[data-column="done"] .task-title {
+  color: rgb(203, 213, 225);
+}
+body.dark-mode .task-time {
+  color: rgb(148, 163, 184);
+}
+body.dark-mode .task-title {
+  color: rgb(241, 245, 249);
+}
+body.dark-mode .task-edit-input {
+  border: 1px solid blue;
+  background-color: rgb(15, 23, 42);
+  color: rgb(241, 245, 249);
+}
+body.dark-mode .action-btn {
+  border: 1px solid rgb(51, 65, 85);
+  background-color: rgb(30, 41, 59);
+  color: rgb(241, 245, 249);
+}
+body.dark-mode .action-btn:hover:not(:disabled) {
+  border-color: blue;
+  color: blue;
+}
+body.dark-mode .action-btn.delete-btn:hover:not(:disabled) {
+  border-color: red;
+  color: red;
+}
+body.dark-mode .action-btn.save-btn {
+  background-color: blue;
+  border-color: blue;
+}
+body.dark-mode .action-btn.save-btn:hover:not(:disabled) {
+  background-color: rgb(37, 99, 235);
+}
